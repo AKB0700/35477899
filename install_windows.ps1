@@ -12,7 +12,7 @@ foreach ($f in $files) {
 }
 $python = Get-Command python -ErrorAction SilentlyContinue
 if (-not $python) {
-  Write-Error "找不到 python，可至 https://www.python.org/downloads/ 安裝並確保 python 在 PATH 中。"
+  Write-Error "Python not found. Please install from https://www.python.org/downloads/ and ensure python is in PATH."
   exit 1
 }
 & $python.Path -m venv (Join-Path $TargetDir "venv")
@@ -20,7 +20,7 @@ $venvPython = Join-Path $TargetDir "venv\Scripts\python.exe"
 & $venvPython -m pip install --upgrade pip
 & $venvPython -m pip install websocket-client python-dotenv
 if ($LASTEXITCODE -ne 0) {
-  Write-Error "pip install 失敗，請檢查網路或權限。"
+  Write-Error "pip install failed. Please check network connection or permissions."
   exit 1
 }
 $envFile = Join-Path $TargetDir ".env"
