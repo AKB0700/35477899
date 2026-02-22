@@ -1,8 +1,8 @@
-param(
-  [string]$ScriptDir = Split-Path -Parent $MyInvocation.MyCommand.Definition
+param (
+  [string]$ScriptDir = $PSScriptRoot
 )
 
-function Load-DotEnv {
+function Import-DotEnv {
   param([string]$Path)
   if (-not (Test-Path $Path)) { return }
   Get-Content $Path -Encoding UTF8 | ForEach-Object {
@@ -10,8 +10,8 @@ function Load-DotEnv {
     if ($line.Length -eq 0 -or $line -match '^\s*#') { return }
 
     # Support both 'export KEY=VAL' and 'KEY=VAL' syntax
-    if ($line -match '^\s*export\s+(.+?)=(.*)$') { $key=$matches[1]; $val=$matches[2] }
-    elseif ($line -match '^(.*?)=(.*)$') { $key=$matches[1]; $val=$matches[2] }
+    if ($line -match '^\s*export\s+(.+?)=(.*)$') { $key = $matches[1]; $val = $matches[2] }
+    elseif ($line -match '^(.*?)=(.*)$') { $key = $matches[1]; $val = $matches[2] }
     else { return }
 
     $key = $key.Trim()
@@ -31,7 +31,7 @@ function Load-DotEnv {
 }
 
 $envFile = Join-Path $ScriptDir '.env'
-Load-DotEnv -Path $envFile
+Import-DotEnv -Path $envFile
 
 # Execute python from venv (fallback to system python if not exists)
 $venvPy = Join-Path $ScriptDir 'venv\Scripts\python.exe'
